@@ -217,6 +217,9 @@
     panel.addEventListener('click', function (e) {
       var nav = e.target.closest('.picker__nav');
       if (nav) {
+        // the redraw below replaces this button, so the page-wide "click outside
+        // closes it" check would think the click was outside: keep it in here
+        e.stopPropagation();
         view.setMonth(view.getMonth() + Number(nav.dataset.step));
         draw();
         panel.querySelector('.picker__nav[data-step="' + nav.dataset.step + '"]').focus();
