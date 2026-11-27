@@ -52,6 +52,20 @@ function initMobileNav() {
     });
   });
 
+  // Escape closes the menu and puts the keyboard back on the menu button
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menu.classList.contains('active')) {
+      menu.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+
+      const spans = toggle.querySelectorAll('span');
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+      toggle.focus();
+    }
+  });
+
   // Close menu when clicking outside
   document.addEventListener('click', function(e) {
     if (!menu.contains(e.target) && !toggle.contains(e.target) && menu.classList.contains('active')) {
@@ -161,6 +175,9 @@ function showSuccess(form, formContainer, successMessage) {
   if (successMessage) {
     form.style.display = 'none';
     successMessage.classList.add('active');
+    // the form the keyboard was on is gone: move it to the thank-you message
+    successMessage.setAttribute('tabindex', '-1');
+    successMessage.focus();
   } else {
     // Fallback alert
     alert('Thank you! Your submission has been received.');

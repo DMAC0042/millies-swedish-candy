@@ -663,7 +663,8 @@ a.ruled__cell:hover {
 .form__input:focus,
 .form__select:focus,
 .form__textarea:focus {
-  border-bottom-color: var(--red);
+  /* the deeper red: the light red is too faint on cream to show which field is selected */
+  border-bottom-color: var(--red-deep);
   border-bottom-width: 2px;
 }
 
@@ -1052,7 +1053,7 @@ a.ruled__cell:hover {
 .picker__trigger:focus-visible,
 .picker__trigger[aria-expanded="true"] {
   outline: none;
-  border-bottom: 2px solid var(--red);
+  border-bottom: 2px solid var(--red-deep);
 }
 
 .picker__trigger.error {

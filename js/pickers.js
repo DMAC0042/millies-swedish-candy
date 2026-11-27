@@ -205,7 +205,12 @@
       if (allowed) html += '<p class="picker__note">pickups are wednesday &ndash; saturday</p>';
       panel.innerHTML = html;
 
+      // Only one day is a Tab stop (the arrow keys move between days), so Tab
+      // goes month buttons -> that day -> out, instead of through every day
       var target = focusIso && panel.querySelector('[data-date="' + focusIso + '"]:not([disabled])');
+      var stop = target || panel.querySelector('.picker__day.is-chosen:not([disabled])') ||
+        panel.querySelector('.picker__day:not([disabled])');
+      panel.querySelectorAll('.picker__day').forEach(function (b) { b.tabIndex = b === stop ? 0 : -1; });
       if (target) target.focus();
     }
 
